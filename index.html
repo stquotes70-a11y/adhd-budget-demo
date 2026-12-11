@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nordic">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Zeloura — Life &amp; Money Planner OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #F3F1EB;
+  --sidebar: #FAF9F6;
+  --surface: #FFFFFF;
+  --surface-soft: #F7F5F0;
+  --surface-hover: #EEEAE0;
+  --ink: #171D20;
+  --ink-2: #3A444A;
+  --muted: #768087;
+  --hairline: rgba(23, 29, 32, 0.08);
+  --hairline-2: rgba(23, 29, 32, 0.14);
+  --accent: #0E746D;
+  --accent-deep: #0A5651;
+  --accent-soft: #E1F2F0;
+  --gold: #C29136;
+  --gold-soft: #FBF4E3;
+  --coral: #C96049;
+  --coral-soft: #FCECE8;
+  --mint-tile: #E4F3EC;
+  --peach-tile: #FBECE6;
+  --sand-tile: #F3EFE3;
+  --hero-g1: #0D3B38;
+  --hero-g2: #125852;
+  --hero-g3: #182328;
+  --hero-ring1: #2DD4BF;
+  --hero-ring2: #E4B75A;
+  --shadow: 0 1px 2px rgba(23,29,32,0.03), 0 10px 28px rgba(23,29,32,0.045);
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+[data-theme="obsidian"] {
+  --bg: #0F1316; --sidebar: #141A1F; --surface: #1A2228; --surface-soft: #202930; --surface-hover: #28333C;
+  --ink: #F2F4F6; --ink-2: #C8D1D8; --muted: #85929C;
+  --hairline: rgba(255,255,255,0.07); --hairline-2: rgba(255,255,255,0.14);
+  --accent: #2DD4BF; --accent-deep: #14B8A6; --accent-soft: rgba(45,212,191,0.14);
+  --gold: #E4B75A; --gold-soft: rgba(228,183,90,0.14);
+  --coral: #F0826B; --coral-soft: rgba(240,130,107,0.14);
+  --mint-tile: rgba(45,212,191,0.12); --peach-tile: rgba(240,130,107,0.12); --sand-tile: rgba(228,183,90,0.12);
+  --hero-g1: #16222A; --hero-g2: #1D353A; --hero-g3: #11181D; --hero-ring1: #2DD4BF; --hero-ring2: #E4B75A;
+  --shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+[data-theme="champagne"] {
+  --bg: #F5F0E8; --sidebar: #FBF8F3; --surface: #FFFFFF; --surface-soft: #F4EDE3; --surface-hover: #EAE0D2;
+  --ink: #241C17; --ink-2: #4A3C33; --muted: #827165;
+  --accent: #95652B; --accent-deep: #754E1F; --accent-soft: #F5E9D9;
+  --hero-g1: #3B281B; --hero-g2: #5C3D25; --hero-g3: #241A13; --hero-ring1: #E6BE70; --hero-ring2: #F08A65;
+}
+[data-theme="sage"] {
+  --bg: #EFF3EE; --sidebar: #F7FAF6; --surface: #FFFFFF; --surface-soft: #EAF0E9; --surface-hover: #DFEAE0;
+  --ink: #1B271F; --ink-2: #3A4E41; --muted: #6C7E71;
+  --accent: #2D6A4F; --accent-deep: #1F4E39; --accent-soft: #DFEFE7;
+  --hero-g1: #1B3B2B; --hero-g2: #285740; --hero-g3: #14241C; --hero-ring1: #6EE7B7; --hero-ring2: #E4B75A;
+}
+[data-theme="blossom"] {
+  --bg: #F8F1F0; --sidebar: #FDF9F8; --surface: #FFFFFF; --surface-soft: #F4E9E7; --surface-hover: #EADBD8;
+  --ink: #271B1E; --ink-2: #4D383D; --muted: #846E74;
+  --accent: #AD465B; --accent-deep: #8A3446; --accent-soft: #F9E5E9;
+  --hero-g1: #4A1E2B; --hero-g2: #752E42; --hero-g3: #2B141B; --hero-ring1: #FDA4AF; --hero-ring2: #F6C87A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 13.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+.icon { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.7; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Example / Demo Top Banner */
+.example-banner {
+  background: #FAF3DC; border-bottom: 1px solid #EAD9A6; color: #2B2418;
+  padding: 8px 20px; display: flex; align-items: center; justify-content: center;
+  gap: 12px; flex-wrap: wrap; font-size: 12.5px; position: sticky; top: 0; z-index: 120;
+}
+.ex-btn {
+  padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  cursor: pointer; border: 1px solid rgba(23,29,32,0.16); background: #fff; color: #171D20; text-decoration: none;
+}
+.ex-btn.primary { background: #0E746D; color: #fff; border-color: #0E746D; }
+
+/* App Frame */
+.app-frame {
+  display: grid; grid-template-columns: 244px minmax(0, 1fr) 34px;
+  min-height: calc(100vh - 43px);
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--sidebar); border-right: 1px solid var(--hairline);
+  padding: 20px 14px 18px; display: flex; flex-direction: column; gap: 6px;
+  position: sticky; top: 43px; height: calc(100vh - 43px); overflow-y: auto;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 2px 8px 14px; }
+.brand-mark {
+  width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-family: var(--serif); font-size: 18px; font-weight: 600;
+}
+.brand-txt { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; line-height: 1.2; }
+
+.nav-item {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 11px; border-radius: 10px; border: none; background: transparent;
+  color: var(--ink-2); font-family: var(--sans); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .14s;
+}
+.nav-item .l { display: flex; align-items: center; gap: 9px; }
+.nav-item:hover { background: var(--surface-hover); color: var(--ink); }
+.nav-item.active { background: var(--surface); color: var(--accent); font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px var(--hairline); }
+
+/* Sidebar Quick-Spend Logger Widget */
+.quick-logger {
+  margin-top: 10px; background: var(--surface); border: 1px solid var(--hairline);
+  border-radius: 15px; padding: 13px; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+.ql-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.ql-title { font-family: var(--serif); font-size: 15px; font-weight: 600; }
+.ql-amt {
+  background: var(--surface-soft); border-radius: 10px; padding: 10px; text-align: center;
+  font-family: var(--serif); font-size: 24px; font-weight: 500; margin-bottom: 8px;
+}
+.ql-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+.ql-key {
+  padding: 5px 0; border-radius: 8px; border: 1px solid var(--hairline-2); background: var(--surface);
+  color: var(--ink); font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.ql-key:hover { border-color: var(--accent); color: var(--accent); }
+.ql-cats { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.ql-cat {
+  font-size: 10.5px; padding: 3px 7px; border-radius: 999px; border: 1px solid var(--hairline-2);
+  background: var(--surface-soft); color: var(--ink-2); cursor: pointer;
+}
+.ql-cat.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Sidebar Saving Up For */
+.side-goals { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hairline); }
+.sg-lbl { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 8px; }
+.sg-item { margin-bottom: 10px; }
+.sg-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; margin-bottom: 4px; }
+.sg-sub { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+/* Main Content */
+.main { padding: 24px 36px 76px; max-width: 1140px; width: 100%; margin: 0 auto; }
+
+.top-hdr { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+.eyebrow-date { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.h1-serif { font-family: var(--serif); font-size: 31px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.hdr-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.hdr-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.pill-tool {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--hairline-2); color: var(--ink-2);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.pill-tool:hover { border-color: var(--accent); color: var(--ink); }
+.pill-tool.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.help-dot {
+  width: 22px; height: 22px; border-radius: 50%; border: none; background: var(--accent-soft);
+  color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; display: inline-grid; place-items: center;
+}
+.help-dot.active { background: var(--accent); color: #fff; }
+.q-mark {
+  display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--surface-soft); border: 1px solid var(--hairline-2); color: var(--muted);
+  font-size: 10.5px; font-weight: 700; cursor: pointer; margin-left: 5px; vertical-align: middle;
+}
+body.help-off .q-mark { display: none; }
+.help-strip {
+  background: var(--surface); border: 1px solid var(--hairline-2); border-left: 3.5px solid var(--accent);
+  border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; display: flex;
+  justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--ink-2);
+}
+
+/* Obsidian One-Thing Strip */
+.one-thing {
+  background: linear-gradient(125deg, #171D20 0%, #1F2F34 100%); color: #F5F3EE;
+  border-radius: 16px; padding: 15px 20px; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.ot-num {
+  width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,0.1);
+  display: grid; place-items: center; font-size: 12px; font-weight: 700;
+}
+.ot-kicker { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #E4B75A; }
+.ot-title { font-family: var(--serif); font-size: 19px; font-weight: 500; }
+
+/* Cards & Grids */
+.grid-today { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: start; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.stack { display: flex; flex-direction: column; gap: 18px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: 18px;
+  padding: 20px 24px; box-shadow: var(--shadow);
+}
+.card-hero { background: linear-gradient(155deg, var(--surface) 0%, var(--accent-soft) 165%); }
+.zeloura-dial-hero {
+  position: relative; overflow: hidden; border-radius: 22px; padding: 22px 24px;
+  background: radial-gradient(circle at 86% 18%, var(--hero-g2) 0%, var(--hero-g1) 48%, var(--hero-g3) 100%);
+  color: #F7F5F0; box-shadow: 0 18px 40px rgba(13, 59, 56, 0.22);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.zeloura-dial-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+  background-size: 22px 22px; opacity: 0.45;
+}
+.zd-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.32fr 0.88fr; gap: 18px; align-items: center; }
+.zd-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+  background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.16);
+  font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #E4B75A;
+}
+.zd-amt { font-family: var(--serif); font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; color: #FFFFFF; margin-top: 10px; }
+.zd-sub { font-size: 12.5px; color: rgba(247,245,240,0.74); margin-top: 5px; }
+.zd-runway { margin-top: 14px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 13px; padding: 10px 12px; }
+.zd-runway-track { position: relative; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.16); margin: 8px 0 6px; }
+.zd-runway-fill { height: 100%; width: 58%; border-radius: 999px; background: linear-gradient(90deg, var(--hero-ring1), var(--hero-ring2)); }
+.zd-dot { position: absolute; top: -4px; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--hero-ring2); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+.zd-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
+.zd-chip {
+  background: rgba(255,255,255,0.12); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .15s;
+}
+.zd-chip:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
+.zd-dial-panel {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+  backdrop-filter: blur(10px); border-radius: 18px; padding: 14px; text-align: center;
+}
+.zd-mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.zd-stat { background: rgba(0,0,0,0.22); border-radius: 11px; padding: 8px 6px; }
+.zd-stat-v { font-family: var(--serif); font-size: 16px; font-weight: 600; color: #fff; }
+.zd-stat-l { font-size: 10px; color: rgba(255,255,255,0.68); text-transform: uppercase; letter-spacing: .05em; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.card-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.card-title { font-family: var(--serif); font-size: 18px; font-weight: 500; }
+.hero-amt { font-family: var(--serif); font-size: 54px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; color: var(--accent-deep); }
+[data-theme="obsidian"] .hero-amt { color: var(--accent); }
+.italic-sub { font-family: var(--serif); font-style: italic; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+.pastel-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.p-tile { border-radius: 13px; padding: 13px 15px; }
+.p-tile.mint { background: var(--mint-tile); }
+.p-tile.peach { background: var(--peach-tile); }
+.p-tile.sand { background: var(--sand-tile); }
+.p-tile-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
+.p-tile-val { font-family: var(--serif); font-size: 24px; font-weight: 500; margin-top: 2px; }
+
+.bar-track { height: 7px; border-radius: 999px; background: var(--surface-hover); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width .3s ease; }
+
+.clean-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 2px; border-bottom: 1px solid var(--hairline);
+}
+.clean-row:last-child { border-bottom: none; }
+.clean-row.done .r-txt { text-decoration: line-through; color: var(--muted); }
+
+.chk-box {
+  width: 19px; height: 19px; border-radius: 5px; border: 1.6px solid var(--hairline-2);
+  display: grid; place-items: center; cursor: pointer; flex-shrink: 0; background: var(--surface); color: transparent;
+}
+.chk-box.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.cat-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; border: 1px solid var(--hairline); cursor: pointer;
+}
+.cat-pill.a { background: #F5E5E1; color: #7C3626; }
+.cat-pill.b { background: #E2F1EC; color: #165748; }
+.cat-pill.c { background: #F6EED9; color: #785719; }
+.cat-pill.d { background: #E3ECF5; color: #204A73; }
+
+.btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.btn.subtle { background: var(--surface-soft); color: var(--ink); border: 1px solid var(--hairline-2); }
+.btn.sm { padding: 5px 11px; font-size: 11.5px; border-radius: 999px; }
+
+.seg-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.seg-pill {
+  padding: 6px 13px; border-radius: 999px; border: 1px solid var(--hairline-2);
+  background: var(--surface); color: var(--ink-2); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.seg-pill.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-deep); }
+
+input.std, select.std {
+  background: var(--surface-soft); border: 1px solid var(--hairline-2); color: var(--ink);
+  border-radius: 10px; padding: 8px 11px; font-family: var(--sans); font-size: 13px; outline: none;
+}
+
+/* Segmented Milestone Bar */
+.ms-seg-bar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 12px 0; }
+.ms-seg { height: 9px; border-radius: 4px; background: var(--surface-hover); }
+.ms-seg.reached { background: var(--accent); }
+.ms-seg.notyet { background: #D98A74; }
+
+/* Vertical Rotated Pastel Paper Binder Month Tabs */
+.binder-months {
+  position: sticky; top: 43px; height: calc(100vh - 43px);
+  display: flex; flex-direction: column; padding: 8px 0; gap: 2px;
+}
+.bm-tab {
+  flex: 1; border: none; border-radius: 0 9px 9px 0; cursor: pointer;
+  writing-mode: vertical-rl; text-orientation: mixed;
+  font-family: var(--sans); font-size: 10px; font-weight: 700; letter-spacing: .08em;
+  color: rgba(23,29,32,0.72); display: flex; align-items: center; justify-content: center;
+  transition: transform .15s, box-shadow .15s;
+}
+.bm-tab:hover { transform: translateX(2px); }
+.bm-tab.active {
+  background: var(--accent) !important; color: #fff !important;
+  transform: translateX(-4px); box-shadow: -3px 3px 12px rgba(14,116,109,0.28); z-index: 2;
+}
+
+/* Habits & Calendar */
+.habit-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.habit-tbl th { font-size: 11px; color: var(--muted); padding: 8px 6px; border-bottom: 1px solid var(--hairline); }
+.habit-tbl td { padding: 10px 6px; text-align: center; border-bottom: 1px solid var(--hairline); }
+.habit-tbl th:first-child, .habit-tbl td:first-child { text-align: left; font-weight: 500; }
+.h-dot { width: 23px; height: 23px; border-radius: 50%; border: 1.5px solid var(--hairline-2); background: transparent; cursor: pointer; color: transparent; display: inline-grid; place-items: center; }
+.h-dot.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.cal-cell { background: var(--surface-soft); border: 1px solid var(--hairline); border-radius: 12px; padding: 9px; min-height: 86px; font-size: 12px; cursor: pointer; }
+.cal-cell.today { background: var(--surface); border: 1.8px solid var(--accent); }
+.cal-tag { margin-top: 4px; padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 600; background: var(--accent-soft); color: var(--accent-deep); }
+.cal-tag.bill { background: var(--coral-soft); color: var(--coral); }
+
+/* Mobile Nav, Modals, Toast */
+.mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--hairline); padding: 7px 10px; z-index: 100; overflow-x: auto; gap: 6px; }
+.mobile-nav button { flex: 0 0 auto; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--hairline-2); background: var(--surface-soft); color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.mobile-nav button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.modal-bg { position: fixed; inset: 0; background: rgba(15,19,22,0.5); backdrop-filter: blur(3px); display: none; place-items: center; z-index: 250; padding: 16px; }
+.modal-bg.open { display: grid; }
+.modal-card { background: var(--surface); border: 1px solid var(--hairline-2); border-radius: 20px; width: 100%; max-width: 520px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.22); }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px); background: #171D20; color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600; z-index: 300; transition: transform .25s; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+body.big-text { font-size: 15.5px; }
+body.big-text .h1-serif { font-size: 35px; }
+body.less-motion * { transition: none !important; animation: none !important; }
+.hidden { display: none !important; }
+body.focus-mode .hide-focus { display: none !important; }
+@media (max-width: 1024px) {
+  .app-frame { grid-template-columns: 1fr; }
+  .sidebar, .binder-months { display: none; }
+  .mobile-nav { display: flex; }
+  .main { padding: 16px 14px 84px; }
+  .grid-today, .grid-2, .grid-3, .grid-4, .pastel-tiles { grid-template-columns: 1fr; }
+  .cal-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="example-banner">
+  <span id="demoLeftTxt" style="font-weight:700;color:#0A5651;">Free Demo · 20 spends left to try</span>
+  <span>— Test Safe-to-Spend, Envelopes, Milestones &amp; 5 Themes with example numbers.</span>
+  <button class="ex-btn" onclick="openWizard()">Use my numbers</button>
+  <a class="ex-btn primary" href="https://www.etsy.com/shop/Zeloura" target="_blank" rel="noopener">Get Full Offline App + Excel →</a>
+</div><div class="modal-bg" id="demoLimitModal">
+  <div class="modal-card" style="text-align:center;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Full Planner Feature</div>
+    <div class="card-title" style="font-size:24px;margin-bottom:8px;">Ready for your unlimited planner?</div>
+    <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px;line-height:1.55;">
+      The free demo includes <strong>20 trial spends</strong> to explore. Get the full offline app on Etsy for <strong>unlimited spends, 1-click Excel CSV exports, JSON backups, Native Excel &amp; Google Sheets workbooks, and Printable PDFs</strong> — pay once, own forever.
+    </p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <a class="btn" href="https://www.etsy.com/shop/Zeloura" target="_blank" rel="noopener" style="text-decoration:none;padding:10px 20px;">Get Full Planner on Etsy →</a>
+      <button class="btn subtle" onclick="closeModal('demoLimitModal')">Keep exploring</button>
+    </div>
+  </div>
+</div>
+
+<div class="app-frame">
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">Z</div>
+      <div class="brand-txt" id="sidebarBrand">ZELOURA<br/>LIFE &amp; MONEY</div>
+    </div>
+    <nav id="sidebarNav"></nav>
+
+    <!-- SIDEBAR QUICK-SPEND LOGGER -->
+    <div class="quick-logger">
+      <div class="ql-head">
+        <span class="ql-title">Log a spend</span>
+        <span style="font-size:11px;color:var(--muted);" id="loggedTodayCount">0 logged today</span>
+      </div>
+      <div class="ql-amt num" id="qlDisplay">$0.00</div>
+      <input class="std" type="number" id="qlExact" placeholder="Exact amount..." style="width:100%;margin-bottom:7px;padding:6px 9px;" oninput="syncQlDisplay()" />
+      <div class="ql-keys">
+        <button class="ql-key" onclick="bumpQl(1)">+$1</button>
+        <button class="ql-key" onclick="bumpQl(5)">+$5</button>
+        <button class="ql-key" onclick="bumpQl(10)">+$10</button>
+        <button class="ql-key" onclick="bumpQl(20)">+$20</button>
+      </div>
+      <div class="ql-cats" id="qlCatPills"></div>
+      <div id="qlSplitRow" class="hidden" style="display:flex;gap:5px;margin-bottom:7px;">
+        <button class="ql-cat" onclick="toggleOwedFlag(this)">Someone owes me back</button>
+      </div>
+      <button class="btn" style="width:100%;padding:7px;" onclick="commitQuickLog()">Save spend</button>
+    </div>
+
+    <!-- SIDEBAR SAVING UP FOR -->
+    <div class="side-goals">
+      <div class="sg-lbl"><span>Saving up for</span><span id="sgCount">2 goals</span></div>
+      <div id="sidebarGoals"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN CANVAS -->
+  <main class="main">
+    <div class="top-hdr">
+      <div>
+        <div class="eyebrow-date" id="topDateLine">FRIDAY · 2027 &amp; UNDATED</div>
+        <h1 class="h1-serif" id="pageTitle">Good morning</h1>
+        <div class="hdr-sub" id="pageSubtitle">Zeloura Life &amp; Money Planner</div>
+      </div>
+      <div class="hdr-tools">
+        <button class="pill-tool" onclick="quickCheckBalance()">Check balance</button>
+        <button class="pill-tool" onclick="openCmd()">Quick actions <span style="opacity:.55;">Ctrl+K</span></button>
+        <button class="help-dot active" id="helpToggleBtn" onclick="toggleHelpMode()" title="Toggle inline help">?</button>
+        <button class="pill-tool" id="focusToggleBtn" onclick="toggleFocusMode()">Focus mode</button>
+        <button class="pill-tool" onclick="exportCSV()">Excel CSV</button>
+      </div>
+    </div>
+
+    <div class="help-strip" id="helpStrip">
+      <span><strong>Help is on.</strong> Tap any <strong>?</strong> to see how a section works. Turn it off with the teal <strong>?</strong> at the top anytime.</span>
+      <button class="btn sm subtle" onclick="dismissHelpStrip()">Got it</button>
+    </div>
+
+    <!-- VIEW: TODAY -->
+    <section id="view-today" class="view-section">
+      <div class="one-thing">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="ot-num">1</div>
+          <div>
+            <div class="ot-kicker">Right Now · One Thing Only</div>
+            <div class="ot-title" id="focusTaskText">Log anything you spent today &amp; complete Priority #1</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="num" style="font-family:var(--serif);font-size:18px;" id="timerDisplay">25:00</span>
+          <button class="btn sm" id="timerBtn" onclick="toggleTimer()">Start</button>
+          <button class="btn sm subtle" style="background:rgba(255,255,255,0.12);color:#fff;border:none;" onclick="nextFocusTask()">Done — next</button>
+        </div>
+      </div>
+
+      <div class="grid-today">
+        <!-- ZELOURA SIGNATURE LIQUID GLASS COMMAND DIAL HERO (100% ORIGINAL) -->
+        <div class="zeloura-dial-hero">
+          <div class="zd-grid">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span class="zd-pill"><span style="width:7px;height:7px;border-radius:50%;background:var(--hero-ring1);display:inline-block;"></span><span id="safeLabelWording">SAFE TO SPEND TODAY</span><button class="q-mark" style="background:rgba(255,255,255,0.18);color:#fff;border:none;" onclick="explain('safe')">?</button></span>
+                <a href="javascript:void(0)" onclick="openMathModal()" style="font-size:11.5px;color:#E4B75A;font-weight:600;text-decoration:underline;">How is this worked out?</a>
+              </div>
+
+              <div class="zd-amt num" id="safeTodayAmt">$365.50</div>
+              <div class="zd-sub" id="safeFormulaLine">of today's starting $365.50 · until Thu 17 Dec.</div>
+
+              <div class="zd-runway">
+                <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:rgba(255,255,255,0.85);">
+                  <span id="paydayPill">You're good · 6 days to payday</span>
+                  <span style="color:var(--hero-ring1);">Bills held first</span>
+                </div>
+                <div class="zd-runway-track">
+                  <div class="zd-runway-fill" id="todaySpendBar"></div>
+                  <div class="zd-dot" style="left:56%;" title="Today" onclick="quickCheckBalance()"></div>
+                  <div class="zd-dot" style="left:76%;border-color:var(--hero-ring1);" title="Upcoming Bill · Internet $65" onclick="switchTab('bills')"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.58);">
+                  <span>Last payday</span><span>Internet $65</span><span>Payday · Dec 17</span>
+                </div>
+              </div>
+
+              <div class="zd-chips">
+                <button class="zd-chip" onclick="quickSpend('Coffee', 4)">+ Coffee $4</button>
+                <button class="zd-chip" onclick="quickSpend('Lunch', 12)">+ Lunch $12</button>
+                <button class="zd-chip" onclick="quickSpend('Transit', 6)">+ Transit $6</button>
+                <button class="zd-chip" style="border-color:rgba(228,183,90,0.5);color:#E4B75A;" onclick="quickCheckBalance()">↻ Balance</button>
+              </div>
+            </div>
+
+            <!-- DUAL CONCENTRIC APPLE-STYLE TELEMETRY DIAL -->
+            <div class="zd-dial-panel">
+              <svg width="154" height="154" viewBox="0 0 160 160" style="display:block;margin:0 auto;">
+                <defs>
+                  <linearGradient id="zRing1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--hero-ring1)"/>
+                    <stop offset="100%" stop-color="var(--hero-ring2)"/>
+                  </linearGradient>
+                </defs>
+                <!-- Outer Money Ring -->
+                <circle cx="80" cy="80" r="64" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="11"/>
+                <circle id="dialMoneyArc" cx="80" cy="80" r="64" fill="none" stroke="url(#zRing1)" stroke-width="11" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="42" transform="rotate(-90 80 80)"/>
+                <!-- Inner Focus/Habit Ring -->
+                <circle cx="80" cy="80" r="47" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                <circle cx="80" cy="80" r="47" fill="none" stroke="var(--hero-ring2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="295" stroke-dashoffset="72" transform="rotate(-90 80 80)"/>
+                <text x="80" y="75" text-anchor="middle" fill="#FFFFFF" font-family="Fraunces,Georgia,serif" font-size="22" font-weight="600" id="dialPctTxt">90%</text>
+                <text x="80" y="94" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10" font-weight="700" letter-spacing="1">SAFE PACE</text>
+              </svg>
+              <div class="zd-mini-stats">
+                <div class="zd-stat">
+                  <div class="zd-stat-v num" id="heroFreePill">$2,193</div>
+                  <div class="zd-stat-l">Free</div>
+                </div>
+                <div class="zd-stat">
+                  <div class="zd-stat-v num" id="heroAsidePill">$307</div>
+                  <div class="zd-stat-l">Set Aside</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="todayBarCaption" class="hidden"></div>
+        </div>
+
+        <!-- THREE SMALL THINGS -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-kicker">THREE SMALL THINGS<button class="q-mark" onclick="explain('three')">?</button></span>
+            <span style="font-size:11.5px;color:var(--muted);" id="top3Count">1 of 3 done</span>
+          </div>
+          <div id="top3List"></div>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input class="std" id="newTop3In" placeholder="Add a small win..." style="flex:1;padding:6px 9px;font-size:12px;" onkeydown="if(event.key==='Enter')addTop3Inline()" />
+            <button class="btn sm" onclick="addTop3Inline()">Add</button>
+          </div>
+          <div class="italic-sub" style="margin-top:8px;font-size:12.5px;" id="top3Encouragement">one down. that counts.</div>
+        </div>
+      </div>
+
+      <!-- COMING UP BILLS -->
+      <div class="card hide-focus" style="margin-top:18px;">
+        <div class="card-head">
+          <span class="card-kicker">COMING UP<button class="q-mark" onclick="explain('bills')">?</button></span>
+          <span class="italic-sub" style="margin:0;font-size:12.5px;">all of it already set aside</span>
+        </div>
+        <div class="grid-4" id="comingUpGrid"></div>
+      </div>
+
+      <!-- THE MONTH SO FAR (DONUT + TAP-TO-MOVE PILLS + 3 PASTEL TILES) -->
+      <div class="card hide-focus" style="margin-top:18px;">
+        <div class="card-head">
+          <span class="card-kicker">THE MONTH SO FAR<button class="q-mark" onclick="explain('month')">?</button></span>
+          <span style="font-size:12px;font-weight:600;color:var(--accent);" id="monthKeptHdr">$0 kept</span>
+        </div>
+        <div style="display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center;">
+          <svg id="monthDonutSvg" viewBox="0 0 180 180" style="width:176px;height:176px;margin:0 auto;display:block;"></svg>
+          <div>
+            <div class="grid-2" id="monthBreakdownGrid" style="gap:10px;margin-bottom:14px;"></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Tap a category pill below to move it between <strong>Fun &amp; friends</strong> and <strong>Living &amp; food</strong>:</div>
+            <div style="margin-bottom:8px;">
+              <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;">Fun &amp; friends</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;" id="bucketFunPills"></div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:5px;">Living &amp; food</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;" id="bucketLivingPills"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pastel-tiles">
+          <div class="p-tile mint"><div class="p-tile-lbl">Came in</div><div class="p-tile-val num" id="tileIn">$3,900</div></div>
+          <div class="p-tile peach"><div class="p-tile-lbl">Went out</div><div class="p-tile-val num" id="tileOut">$0</div></div>
+          <div class="p-tile sand"><div class="p-tile-lbl">Kept</div><div class="p-tile-val num" id="tileKept">$3,900</div></div>
+        </div>
+      </div>
+
+      <!-- EVERY DAY THIS MONTH + WHAT YOU LOGGED + BRAIN DUMP -->
+      <div class="card hide-focus" style="margin-top:18px;">
+        <div class="card-head">
+          <span class="card-kicker">EVERY DAY THIS MONTH<button class="q-mark" onclick="explain('daily')">?</button></span>
+          <span style="font-size:11.5px;color:var(--muted);" id="dailyPaceTag">30-day visual spend strip</span>
+        </div>
+        <svg id="dailySpendChart" viewBox="0 0 640 120" style="width:100%;height:auto;display:block;"></svg>
+      </div>
+
+      <div class="grid-2 hide-focus" style="margin-top:18px;">
+        <!-- IMPULSE PAUSE ("I WANT...") -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-kicker">IMPULSE PAUSE · "I WANT..."<button class="q-mark" onclick="explain('impulse')">?</button></span>
+            <span style="font-size:11.5px;color:var(--coral);font-weight:600;">48h Cooling-Off</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <input class="std" id="impNameIn" placeholder="Thing you want..." style="flex:1;padding:6px 9px;" />
+            <input class="std" type="number" id="impAmtIn" placeholder="$89" style="width:78px;padding:6px 9px;" oninput="previewImpulse()" />
+            <button class="btn sm" onclick="addImpulseItem()">Sleep on it</button>
+          </div>
+          <div id="impImpactBox" style="background:var(--sand-tile);border-radius:10px;padding:9px 12px;font-size:12px;margin-bottom:10px;">
+            Type a price to see how many hours of work it costs before buying.
+          </div>
+          <div id="impulsePauseList"></div>
+        </div>
+
+        <!-- MONEY BACK & FREE TRIAL WATCH -->
+        <div class="card">
+          <div class="card-head">
+            <span class="card-kicker">MONEY BACK &amp; TRIAL WATCH<button class="q-mark" onclick="explain('moneyback')">?</button></span>
+            <span style="font-size:12px;font-weight:700;color:var(--accent);" id="wonBackBadge">$282 won back</span>
+          </div>
+          <div id="moneyBackList"></div>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input class="std" id="mbNameIn" placeholder="Free trial or return..." style="flex:1;padding:6px 9px;font-size:12px;" />
+            <input class="std" type="number" id="mbAmtIn" placeholder="$" style="width:70px;padding:6px 9px;font-size:12px;" />
+            <button class="btn sm" onclick="addMoneyBack()">Track</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2 hide-focus" style="margin-top:18px;">
+        <div class="card">
+          <div class="card-head"><span class="card-title">What you logged</span><span style="font-size:11.5px;color:var(--muted);" id="logCountLbl">newest first</span></div>
+          <div id="whatLoggedList"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-kicker">BRAIN DUMP<button class="q-mark" onclick="explain('dump')">?</button></span></div>
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <input class="std" id="quickDumpInput" placeholder="Type a thought, press Enter or Add..." style="flex:1;" onkeydown="if(event.key==='Enter')addQuickDump()" />
+            <button class="btn sm" onclick="addQuickDump()">Add</button>
+          </div>
+          <div id="dumpListToday"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PLANNER (CALENDAR + 12-WEEK YEAR + HABITS) -->
+    <section id="view-planner" class="view-section hidden">
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="card">
+          <div class="card-head"><span class="card-title">12-Week Year Sprint</span><span class="seg-pill on" id="execScoreBadge">86% Execution</span></div>
+          <div id="sprintGoalsList"></div>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input class="std" id="newSprintIn" placeholder="New 12-week goal..." style="flex:1;padding:6px 9px;font-size:12px;" onkeydown="if(event.key==='Enter')addSprintGoalInline()" />
+            <button class="btn sm" onclick="addSprintGoalInline()">+ Add</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">7-Day Habit Matrix</span><span style="font-size:11.5px;color:var(--muted);">Tap circles to check in</span></div>
+          <table class="habit-tbl" id="habitTable"></table>
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input class="std" id="newHabitIn" placeholder="New daily habit..." style="flex:1;padding:6px 9px;font-size:12px;" onkeydown="if(event.key==='Enter')addHabitInline()" />
+            <button class="btn sm" onclick="addHabitInline()">+ Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title" id="calTitle">Monthly Planner Calendar</span><span style="font-size:11.5px;color:var(--muted);">Click any day to add a note</span></div>
+        <div class="cal-grid" id="calendarGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: BILLS -->
+    <section id="view-bills" class="view-section hidden">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Recurring Bills &amp; Subscriptions</span>
+          <span style="font-size:11.5px;color:var(--muted);">Held back automatically</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <input class="std" id="billNameIn" placeholder="Bill name (e.g. Electric)" style="flex:1.4;min-width:150px;" />
+          <input class="std" id="billDueIn" placeholder="Due date (e.g. 20 Jan)" style="flex:1;min-width:120px;" />
+          <input class="std" type="number" id="billAmtIn" placeholder="Amount $" style="width:110px;" />
+          <button class="btn" onclick="addBillInline()">+ Add Bill</button>
+        </div>
+        <div id="billsFullList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: MONEY IN -->
+    <section id="view-moneyin" class="view-section hidden">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Paychecks &amp; Income Streams</span>
+          <span style="font-size:11.5px;color:var(--muted);">One or multiple paychecks</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <input class="std" id="payNameIn" placeholder="Paycheck name (e.g. Side Income)" style="flex:1.4;min-width:150px;" />
+          <input class="std" id="paySchedIn" placeholder="Schedule (e.g. every 2 weeks)" style="flex:1;min-width:140px;" />
+          <input class="std" type="number" id="payAmtIn" placeholder="Amount $" style="width:110px;" />
+          <button class="btn" onclick="addPaycheckInline()">+ Add Paycheck</button>
+        </div>
+        <div id="paychecksList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: ENVELOPES -->
+    <section id="view-envelopes" class="view-section hidden">
+      <div class="card card-hero" style="margin-bottom:18px;">
+        <div class="card-head">
+          <span class="card-kicker">LEFT ACROSS EVERY ENVELOPE<button class="q-mark" onclick="explain('envelopes')">?</button></span>
+        </div>
+        <div class="hero-amt num" id="envTotalLeft">$520.00</div>
+        <div class="italic-sub" id="envSubTxt">across your active spending caps</div>
+        <div class="pastel-tiles">
+          <div class="p-tile peach"><div class="p-tile-lbl">Spent</div><div class="p-tile-val num" id="envSpentTile">$0</div></div>
+          <div class="p-tile sand"><div class="p-tile-lbl">In caps</div><div class="p-tile-val num" id="envCapsTile">$520</div></div>
+          <div class="p-tile mint"><div class="p-tile-lbl">A day from here</div><div class="p-tile-val num" id="envPerDayTile">$87</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">Every envelope</span><span style="font-size:11.5px;color:var(--muted);">all inside</span></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <input class="std" id="envNameIn" placeholder="Envelope name (e.g. Groceries)" style="flex:1;min-width:160px;" />
+          <input class="std" type="number" id="envCapIn" placeholder="Monthly cap $" style="width:130px;" />
+          <button class="btn" onclick="addEnvelopeInline()">+ Add Envelope</button>
+        </div>
+        <div id="envelopesFullList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: GOALS & DEBT -->
+    <section id="view-goals" class="view-section hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><span class="card-title">Savings Goals</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            <input class="std" id="goalNameIn" placeholder="Goal name (e.g. New Car)" style="flex:1;min-width:130px;" />
+            <input class="std" type="number" id="goalTargetIn" placeholder="Target $" style="width:105px;" />
+            <button class="btn sm" onclick="addGoalInline()">+ Add Goal</button>
+          </div>
+          <div id="goalsFullList"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Debt Snowball Simulator</span><span class="seg-pill on" id="extraPayLbl">+$150/mo</span></div>
+          <input type="range" min="0" max="600" step="25" value="150" id="extraPaySlider" style="width:100%;accent-color:var(--accent);margin-bottom:12px;" oninput="renderDebtSim(this.value)" />
+          <div id="debtSimOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: MILESTONES -->
+    <section id="view-milestones" class="view-section hidden">
+      <div class="card card-hero" style="margin-bottom:18px;">
+        <div class="card-head">
+          <span class="card-kicker">REACHED SO FAR<button class="q-mark" onclick="explain('milestones')">?</button></span>
+          <div class="seg-group">
+            <button class="seg-pill on" id="msAll" onclick="setMsFilter('all')">All</button>
+            <button class="seg-pill" id="msReached" onclick="setMsFilter('reached')">Reached</button>
+            <button class="seg-pill" id="msNotYet" onclick="setMsFilter('notyet')">Not yet</button>
+          </div>
+        </div>
+        <div style="font-family:var(--serif);font-size:32px;font-weight:500;" id="msHeadline">1 <span style="font-size:16px;color:var(--muted);">of 8</span></div>
+        <div class="italic-sub">once reached, they stay reached</div>
+        <div class="ms-seg-bar" id="msSegBar"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">Every milestone</span><span style="font-size:11.5px;color:var(--muted);">worked out automatically</span></div>
+        <div id="milestonesFullList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: SETTINGS (HOW THIS WORKS) -->
+    <section id="view-settings" class="view-section hidden">
+      <div class="stack">
+        <!-- A CALM START -->
+        <div class="card">
+          <div class="card-head"><span class="card-kicker">A CALM START</span><span style="font-size:11.5px;color:var(--muted);">4 small steps</span></div>
+          <div style="font-family:var(--serif);font-size:20px;margin-bottom:12px;">When you are ready, your own setup is four small steps.</div>
+          <div class="grid-2" style="gap:10px;margin-bottom:14px;">
+            <div style="padding:11px;border:1px solid var(--hairline);border-radius:12px;"><strong>1. Put in what is in checking</strong><div style="font-size:11.5px;color:var(--muted);">everything else counts down from this number</div></div>
+            <div style="padding:11px;border:1px solid var(--hairline);border-radius:12px;"><strong>2. Set up your paychecks</strong><div style="font-size:11.5px;color:var(--muted);">one, or several — each with its own schedule</div></div>
+            <div style="padding:11px;border:1px solid var(--hairline);border-radius:12px;"><strong>3. Check your payday dates</strong><div style="font-size:11.5px;color:var(--muted);">the day money actually lands is what it counts to</div></div>
+            <div style="padding:11px;border:1px solid var(--hairline);border-radius:12px;"><strong>4. Add the first bill</strong><div style="font-size:11.5px;color:var(--muted);">bills are held back before you spend</div></div>
+          </div>
+          <button class="btn" onclick="openWizard()">Use my numbers</button>
+        </div>
+
+        <!-- MAKE IT YOURS & YOUR MONEY -->
+        <div class="card">
+          <div class="card-head"><span class="card-kicker">MAKE IT YOURS &amp; YOUR MONEY</span><span style="font-size:11.5px;color:var(--muted);">saved as you type</span></div>
+          <div class="grid-2" style="gap:12px;margin-bottom:14px;">
+            <div><label style="font-size:11.5px;color:var(--muted);">Preferred name</label><input class="std" id="setName" style="width:100%;margin-top:4px;" oninput="updateSetting('userName',this.value)" /></div>
+            <div><label style="font-size:11.5px;color:var(--muted);">Planner title</label><input class="std" id="setTitle" style="width:100%;margin-top:4px;" oninput="updateSetting('plannerTitle',this.value)" /></div>
+            <div><label style="font-size:11.5px;color:var(--muted);">In checking right now</label><input class="std" type="number" id="setChecking" style="width:100%;margin-top:4px;" oninput="updateSetting('checking',parseFloat(this.value)||0)" /></div>
+            <div><label style="font-size:11.5px;color:var(--muted);">Already set aside</label><input class="std" type="number" id="setAside" style="width:100%;margin-top:4px;" oninput="updateSetting('setAside',parseFloat(this.value)||0)" /></div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">Wording on Today</div>
+            <div class="seg-group" id="wordingGroup"></div>
+          </div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">How much to show</div>
+              <div class="seg-group">
+                <button class="seg-pill" id="modeSimple" onclick="updateSetting('viewMode','simple')">Simple</button>
+                <button class="seg-pill" id="modeFull" onclick="updateSetting('viewMode','full')">Everything included</button>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">More ways to log a spend</div>
+              <div class="seg-group">
+                <button class="seg-pill" id="splitOff" onclick="updateSetting('extraLogWays',false)">Off</button>
+                <button class="seg-pill" id="splitOn" onclick="updateSetting('extraLogWays',true)">On (Split / Owed back)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THIS PAY PERIOD LEDGER -->
+        <div class="card">
+          <div class="card-head"><span class="card-kicker">THIS PAY PERIOD</span><span style="font-size:11.5px;color:var(--muted);" id="ledgerDays">6 days</span></div>
+          <div id="payPeriodLedger"></div>
+        </div>
+
+        <!-- KINDS OF SPENDING MANAGER -->
+        <div class="card">
+          <div class="card-head"><span class="card-kicker">KINDS OF SPENDING</span><span style="font-size:11.5px;color:var(--muted);" id="kindsCountLbl">7 kinds</span></div>
+          <div id="kindsManagerList"></div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <input class="std" id="newKindInput" placeholder="Dog, Petrol, Haircut..." style="flex:1;" />
+            <button class="btn" onclick="addKind()">Add it</button>
+          </div>
+        </div>
+
+        <!-- APPEARANCE & BACKUP -->
+        <div class="card">
+          <div class="card-head"><span class="card-kicker">APPEARANCE &amp; BACKUP</span><span style="font-size:11.5px;color:var(--muted);">5 coordinated themes</span></div>
+          <div class="seg-group" style="margin-bottom:12px;">
+            <button class="seg-pill" onclick="setTheme('nordic')">Nordic Ivory</button>
+            <button class="seg-pill" onclick="setTheme('obsidian')">Midnight Obsidian</button>
+            <button class="seg-pill" onclick="setTheme('champagne')">Champagne</button>
+            <button class="seg-pill" onclick="setTheme('sage')">Sage Meadow</button>
+            <button class="seg-pill" onclick="setTheme('blossom')">Rose Clay</button>
+          </div>
+          <div class="seg-group" style="margin-bottom:14px;">
+            <button class="seg-pill" id="a11yBigBtn" onclick="toggleA11y('bigText')">Bigger text</button>
+            <button class="seg-pill" id="a11yMotBtn" onclick="toggleA11y('lessMotion')">Less motion</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn" onclick="exportCSV()">Export Excel/CSV</button>
+            <button class="btn subtle" onclick="exportJSON()">Backup JSON</button>
+            <button class="btn subtle" onclick="document.getElementById('importFile').click()">Restore JSON</button>
+            <button class="btn subtle" onclick="resetToSample()">Reset Example Data</button>
+            <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJSON(event)" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RIGHT-EDGE PASTEL PAPER BINDER MONTH TABS -->
+  <aside class="binder-months" id="binderMonths"></aside>
+</div>
+
+<nav class="mobile-nav" id="mobileNav"></nav>
+<div class="toast" id="toastEl">Saved</div>
+
+<!-- MATH EXPLAINER MODAL -->
+<div class="modal-bg" id="mathModal">
+  <div class="modal-card">
+    <div class="card-head"><span class="card-title">How Safe to Spend is worked out</span><button class="btn sm subtle" onclick="closeModal('mathModal')">Close</button></div>
+    <div id="mathModalBody"></div>
+  </div>
+</div>
+
+<!-- WIZARD MODAL -->
+<div class="modal-bg" id="wizardModal">
+  <div class="modal-card">
+    <div class="card-head"><span class="card-title">Use my own numbers</span><button class="btn sm subtle" onclick="closeModal('wizardModal')">Close</button></div>
+    <div style="display:grid;gap:11px;">
+      <div><label style="font-size:12px;color:var(--muted);">Your name</label><input class="std" id="wizName" value="Alex" style="width:100%;margin-top:4px;"/></div>
+      <div class="grid-2" style="gap:10px;">
+        <div><label style="font-size:12px;color:var(--muted);">In checking right now</label><input class="std" type="number" id="wizChecking" value="2500" style="width:100%;margin-top:4px;"/></div>
+        <div><label style="font-size:12px;color:var(--muted);">Days until payday</label><input class="std" type="number" id="wizDays" value="6" style="width:100%;margin-top:4px;"/></div>
+      </div>
+      <div><label style="font-size:12px;color:var(--muted);">Already set aside for goals/savings</label><input class="std" type="number" id="wizAside" value="307" style="width:100%;margin-top:4px;"/></div>
+      <button class="btn" onclick="applyWizard()">Apply My Numbers</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECK BALANCE MODAL (Replaces prompt) -->
+<div class="modal-bg" id="balanceModal">
+  <div class="modal-card">
+    <div class="card-head"><span class="card-title">Check my checking balance</span><button class="btn sm subtle" onclick="closeModal('balanceModal')">Close</button></div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">Enter what is in your checking account right now. Safe to Spend updates instantly.</p>
+    <div style="display:flex;gap:8px;">
+      <input class="std" type="number" id="balModalIn" style="flex:1;" onkeydown="if(event.key==='Enter')saveBalanceModal()" />
+      <button class="btn" onclick="saveBalanceModal()">Update Balance</button>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR NOTE MODAL (Replaces prompt) -->
+<div class="modal-bg" id="calModal">
+  <div class="modal-card">
+    <div class="card-head"><span class="card-title" id="calModalTitle">Add Note to Day</span><button class="btn sm subtle" onclick="closeModal('calModal')">Close</button></div>
+    <div style="display:flex;gap:8px;">
+      <input class="std" id="calModalIn" placeholder="Event or bill reminder..." style="flex:1;" onkeydown="if(event.key==='Enter')saveCalModal()" />
+      <button class="btn" onclick="saveCalModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK COMMAND MODAL -->
+<div class="modal-bg" id="cmdModal">
+  <div class="modal-card">
+    <div class="card-head"><span class="card-title">Quick actions</span><button class="btn sm subtle" onclick="closeModal('cmdModal')">Esc</button></div>
+    <input class="std" id="cmdText" placeholder="Add a priority, brain dump note, or focus task..." style="width:100%;margin-bottom:12px;" />
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn sm" onclick="cmdSave('top3')">+ Three Small Things</button>
+      <button class="btn sm subtle" onclick="cmdSave('dump')">+ Brain Dump</button>
+      <button class="btn sm subtle" onclick="cmdSave('focus')">Set Right Now Task</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ICONS = {
+  today:'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg>',
+  planner:'<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+  bills:'<svg class="icon" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>',
+  moneyin:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>',
+  goals:'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  envelopes:'<svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>',
+  milestones:'<svg class="icon" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+  settings:'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>',
+  check:'<svg class="icon" style="width:13px;height:13px;" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>'
+};
+
+const NAV_ITEMS = [
+  { id:'today', label:'Today', simple:true },
+  { id:'planner', label:'Planner & Habits', simple:true },
+  { id:'bills', label:'Bills', simple:true },
+  { id:'moneyin', label:'Money in', simple:false },
+  { id:'goals', label:'Goals & Debt', simple:true },
+  { id:'envelopes', label:'Envelopes', simple:false },
+  { id:'milestones', label:'Milestones', simple:false },
+  { id:'settings', label:'Settings', simple:true }
+];
+
+const MONTHS = [
+  { m:'JAN', bg:'#ECCFD8' }, { m:'FEB', bg:'#F2D2BE' }, { m:'MAR', bg:'#CBE2CF' },
+  { m:'APR', bg:'#C3E1DE' }, { m:'MAY', bg:'#D4CCE6' }, { m:'JUN', bg:'#EFC4CE' },
+  { m:'JUL', bg:'#D5CAE8' }, { m:'AUG', bg:'#C5D8EE' }, { m:'SEP', bg:'#C7E3D7' },
+  { m:'OCT', bg:'#F2D2A9' }, { m:'NOV', bg:'#EED5BC' }, { m:'DEC', bg:'#C9DCE6' }
+];
+
+const HELP_TEXT = {
+  safe: 'Safe to Spend Today takes your checking balance, holds back unpaid bills and savings set aside, then divides what is left by the days until your next payday.',
+  three: 'Three small things keeps your day calm and realistic. Finish just one and it counts.',
+  bills: 'Upcoming bills are already held back from your Safe to Spend number so there are zero surprises.',
+  month: 'The Month So Far groups your logged spends into Living & Food vs Fun & Friends. Tap any pill to move it between buckets.',
+  daily: 'Every Day This Month shows your daily spending rhythm across all 30 days.',
+  dump: 'Brain Dump catches stray thoughts in 2 seconds so they stop distracting you.',
+  envelopes: 'Envelopes are calm spending caps (like Food or Fun). They watch your logged spends without locking your bank account.',
+  milestones: 'Milestones unlock automatically from real habits and balances inside your planner.',
+  impulse: 'Pause before impulse buys: see how many hours of work or days of safe money an item costs, then sleep on it for 48 hours.',
+  moneyback: 'Track forgotten free trials, subscriptions to cancel, and items to return — stop paying the ADHD tax!'
+};
+
+const DEFAULT_STATE = {
+  userName: 'Alex',
+  plannerTitle: 'Zeloura Life & Money OS',
+  theme: 'nordic',
+  currency: '$',
+  activeTab: 'today',
+  activeMonth: 'MAY',
+  viewMode: 'full',
+  safeWording: 'Safe to spend',
+  extraLogWays: false,
+  checking: 2500,
+  setAside: 307,
+  paydayDays: 6,
+  nextPaydayLabel: 'Thu 17 Dec',
+  qlAmount: 0,
+  qlCat: 'Coffee',
+  qlOwed: false,
+  msFilter: 'all',
+  focusTask: 'Log anything you spent today & finish Priority #1',
+  top3: [
+    { text: 'Log anything you spent today', time: '30 sec', done: false },
+    { text: 'Checking balance is set', time: '1 min', done: true },
+    { text: 'Keep today under safe pace', time: '—', done: false }
+  ],
+  bills: [
+    { name: 'Internet', due: 'Fri 18 Dec', amt: 65, paid: false },
+    { name: 'Rent', due: 'Fri 1 Jan', amt: 780, paid: false },
+    { name: 'Phone', due: 'Mon 4 Jan', amt: 29, paid: false },
+    { name: 'Cloud & Music', due: 'Mon 18 Jan', amt: 24, paid: true }
+  ],
+  paychecks: [
+    { name: 'Your pay', schedule: 'every two weeks · next Thu 17 Dec', amt: 2300 },
+    { name: 'Alex — pay', schedule: 'once a month · next Sun 10 Jan', amt: 1600 }
+  ],
+  kinds: [
+    { name: 'Coffee', bucket: 'fun', cls: 'a' },
+    { name: 'Fun', bucket: 'fun', cls: 'd' },
+    { name: 'Food', bucket: 'living', cls: 'a' },
+    { name: 'Groceries', bucket: 'living', cls: 'b' },
+    { name: 'Gas', bucket: 'living', cls: 'c' },
+    { name: 'Transit', bucket: 'living', cls: 'd' },
+    { name: 'Other', bucket: 'living', cls: 'c' }
+  ],
+  envelopes: [
+    { name: 'Food', kind: 'Food', cap: 400 },
+    { name: 'Fun', kind: 'Fun', cap: 120 }
+  ],
+  goals: [
+    { name: 'Japan, next spring', saved: 1205, target: 3000, monthly: 85, col: '#0E746D' },
+    { name: 'Just-in-case fund', saved: 780, target: 1000, monthly: 50, col: '#C29136' }
+  ],
+  debts: [
+    { name: 'Visa Rewards Card', bal: 1450, apr: 19.9, min: 55 },
+    { name: 'Auto Loan', bal: 4800, apr: 6.5, min: 210 }
+  ],
+  spends: [],
+  dailySpendSeries: [0,14,0,28,12,0,42,18,0,9,31,15,0,22,10,0,19,0,27,12,0,34,14,0,18,9,0,24,11,0],
+  sprintGoals: [
+    { title: 'Build $2,500 Emergency Buffer', tactic: 'Auto-transfer $125/paycheck', progress: 78 },
+    { title: '12-Week Fitness & Sleep Rhythm', tactic: '3x workouts + 10pm curfew', progress: 88 }
+  ],
+  habits: [
+    { name: 'Morning Hydration', days: [1,1,1,1,0,1,1] },
+    { name: '25-Min Deep Focus', days: [1,1,1,0,1,1,0] },
+    { name: 'Zero Impulse Spend', days: [1,0,1,1,1,1,0] },
+    { name: '5-Min Night Reset', days: [0,1,1,1,1,0,1] }
+  ],
+  dumps: ['Cancel unused trial before Friday', 'Book dentist checkup'],
+  calEvents: { 4:['Phone $29','bill'], 10:['Alex Pay','task'], 17:['Payday','task'], 18:['Internet $65','bill'] },
+  bigText: false,
+  lessMotion: false,
+  impulses: [
+    { name: 'Noise-Canceling Headphones', amt: 189, hrs: 42 },
+    { name: 'Desk Mechanical Keyboard', amt: 89, hrs: 19 }
+  ],
+  moneyBack: [
+    { name: 'Streaming Free Trial (Cancel)', amt: 17.99, won: false },
+    { name: 'Returned Jacket Refund', amt: 114.00, won: true },
+    { name: 'Unused App Subscription', amt: 168.00, won: true }
+  ]
+};
+
+const MONTH_NAMES = {
+  JAN:'January', FEB:'February', MAR:'March', APR:'April', MAY:'May', JUN:'June',
+  JUL:'July', AUG:'August', SEP:'September', OCT:'October', NOV:'November', DEC:'December'
+};
+
+function makeMonthSeed(idx) {
+  const baseSeries = [0,14,0,28,12,0,42,18,0,9,31,15,0,22,10,0,19,0,27,12,0,34,14,0,18,9,0,24,11,0];
+  const shift = (idx * 7) % 19;
+  const series = baseSeries.map((v, i) => v === 0 ? 0 : Math.max(5, v + ((i + idx) % 3 === 0 ? shift : -Math.min(v-4, idx))));
+  const spends = idx === 4 ? [] : [
+    { cat: 'Coffee', amt: 5.50 + (idx % 3), time: `${MONTH_NAMES[MONTHS[idx].m]} 4`, owed: false },
+    { cat: 'Groceries', amt: 62 + idx * 4, time: `${MONTH_NAMES[MONTHS[idx].m]} 9`, owed: false }
+  ];
+  return { spends, dailySpendSeries: series };
+}
+
+function getMonthBucket() {
+  if (!state.monthsData) state.monthsData = {};
+  if (!state.monthsData[state.activeMonth]) {
+    const idx = Math.max(0, MONTHS.findIndex(x => x.m === state.activeMonth));
+    state.monthsData[state.activeMonth] = makeMonthSeed(idx);
+  }
+  return state.monthsData[state.activeMonth];
+}
+const IS_DEMO = true;
+const DEMO_MAX_SPENDS = 20;
+const STORAGE_KEY = IS_DEMO ? 'zeloura_demo_v4_2' : 'zeloura_flagship_v4_2';
+let state = loadState();
+let timerSec = 1500, timerInt = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(raw)) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+  } catch(e) { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+}
+function saveState(msg) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  renderAll();
+  if (msg) showToast(msg);
+}
+function showToast(m) { const el=document.getElementById('toastEl'); el.textContent=m; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2000); }
+function esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function switchTab(id) { state.activeTab = id; saveState(); }
+function switchMonth(m) { state.activeMonth = m; saveState('Month: ' + m); }
+function setTheme(t) { state.theme = t; saveState('Theme: ' + t); }
+function updateSetting(k, v) { state[k] = v; saveState(); }
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function explain(key) { showToast(HELP_TEXT[key] || 'Track calmly at your own pace.'); }
+
+function computeMath() {
+  const mb = getMonthBucket();
+  const unpaidBills = state.bills.filter(b => !b.paid).reduce((a,b)=>a+Number(b.amt), 0);
+  const totalLogged = mb.spends.reduce((a,s)=>a+Number(s.amt), 0);
+  const coveredByPay = unpaidBills;
+  const safeUntilPayday = Math.max(0, state.checking - unpaidBills + coveredByPay - state.setAside - totalLogged);
+  const startToday = (Math.max(0, state.checking - state.setAside) / Math.max(1, state.paydayDays));
+  const safeToday = Math.max(0, startToday - totalLogged);
+  const incomeTotal = state.paychecks.reduce((a,p)=>a+Number(p.amt), 0);
+  return { unpaidBills, coveredByPay, totalLogged, safeUntilPayday, startToday, safeToday, incomeTotal, mb };
+}
+
+function renderAll() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.body.classList.toggle('big-text', !!state.bigText);
+  document.body.classList.toggle('less-motion', !!state.lessMotion);
+  const c = state.currency;
+  const m = computeMath();
+
+  // Sidebar Nav
+  document.getElementById('sidebarNav').innerHTML = NAV_ITEMS
+    .filter(it => state.viewMode === 'full' || it.simple)
+    .map(it => `<button class="nav-item ${state.activeTab===it.id?'active':''}" onclick="switchTab('${it.id}')"><span class="l">${ICONS[it.id]}<span>${it.label}</span></span></button>`).join('');
+  document.getElementById('mobileNav').innerHTML = NAV_ITEMS
+    .filter(it => state.viewMode === 'full' || it.simple)
+    .map(it => `<button class="${state.activeTab===it.id?'active':''}" onclick="switchTab('${it.id}')">${it.label}</button>`).join('');
+
+  // Pastel Paper-Edge Month Tabs
+  document.getElementById('binderMonths').innerHTML = MONTHS.map(mo =>
+    `<button class="bm-tab ${state.activeMonth===mo.m?'active':''}" style="background:${mo.bg};" onclick="switchMonth('${mo.m}')">${mo.m}</button>`).join('');
+
+  // Sidebar Quick Logger & Goals
+  const mb = m.mb;
+  document.getElementById('topDateLine').textContent = `${MONTH_NAMES[state.activeMonth].toUpperCase()} · 2027 & UNDATED`;
+  document.getElementById('loggedTodayCount').textContent = `${mb.spends.length} logged in ${state.activeMonth}`;
+  document.getElementById('qlDisplay').textContent = `${c}${Number(state.qlAmount).toFixed(2)}`;
+  document.getElementById('qlCatPills').innerHTML = state.kinds.slice(0,6).map(k =>
+    `<button class="ql-cat ${state.qlCat===k.name?'on':''}" onclick="state.qlCat='${esc(k.name)}';renderAll()">${esc(k.name)}</button>`).join('');
+  document.getElementById('qlSplitRow').classList.toggle('hidden', !state.extraLogWays);
+
+  document.getElementById('sgCount').textContent = `${state.goals.length} goals`;
+  document.getElementById('sidebarGoals').innerHTML = state.goals.map(g => {
+    const pct = Math.min(100, Math.round((g.saved / Math.max(1, g.target)) * 100));
+    return `<div class="sg-item">
+      <div class="sg-top"><span>${esc(g.name)}</span><span class="num">${c}${g.saved.toLocaleString()} / ${c}${g.target.toLocaleString()}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${g.col};"></div></div>
+      <div class="sg-sub"><span>${c}${Math.max(0,g.target-g.saved).toLocaleString()} to go</span><span>${c}${g.monthly} / month</span></div>
+    </div>`;
+  }).join('');
+
+  // Views visibility + Header titles
+  document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+  const cur = document.getElementById('view-' + state.activeTab);
+  if (cur) cur.classList.remove('hidden');
+  const titles = {
+    today: ['Good morning', state.plannerTitle],
+    planner: ['Planner, 12-Week & Habits', `${state.activeMonth} · Calm daily rhythm`],
+    bills: ['Bills & recurring', 'Held back automatically before you spend'],
+    moneyin: ['Money coming in', 'One budget, one or several paychecks'],
+    goals: ['Goals & debt payoff', 'Track savings and snowball debt faster'],
+    envelopes: ['What each kind of spending gets', `${state.envelopes.length} envelopes · caps, not reservations`],
+    milestones: ['Things that already happened', 'worked out from what is already in the file'],
+    settings: ['How this works', 'saved here first — syncing is optional']
+  };
+  document.getElementById('pageTitle').textContent = titles[state.activeTab][0];
+  document.getElementById('pageSubtitle').textContent = titles[state.activeTab][1];
+
+  // TODAY VIEW
+  document.getElementById('focusTaskText').textContent = state.focusTask;
+  document.getElementById('safeLabelWording').textContent = state.safeWording.toUpperCase() + ' TODAY';
+  document.getElementById('paydayPill').textContent = `You're good · ${state.paydayDays} days to payday`;
+  document.getElementById('safeTodayAmt').textContent = `${c}${m.safeToday.toFixed(2)}`;
+  document.getElementById('heroFreePill').textContent = `${c}${m.safeUntilPayday.toFixed(2)}`;
+  document.getElementById('heroAsidePill').textContent = `${c}${Number(state.setAside).toFixed(2)}`;
+  document.getElementById('safeFormulaLine').textContent = `of today's starting ${c}${m.startToday.toFixed(2)} · until ${state.nextPaydayLabel}.`;
+  const usedPct = Math.min(100, Math.round((m.totalLogged / Math.max(1, m.startToday)) * 100));
+  const remainPct = Math.max(0, 100 - usedPct);
+  document.getElementById('todaySpendBar').style.width = Math.max(12, remainPct) + '%';
+  document.getElementById('dialPctTxt').textContent = remainPct + '%';
+  document.getElementById('dialMoneyArc').setAttribute('stroke-dashoffset', Math.round(402 * (1 - remainPct / 100)));
+  document.getElementById('heroFreePill').textContent = `${c}${Math.round(m.safeUntilPayday).toLocaleString()}`;
+  document.getElementById('heroAsidePill').textContent = `${c}${Math.round(state.setAside).toLocaleString()}`;
+
+  // Three small things
+  document.getElementById('top3List').innerHTML = state.top3.map((t, i) => `
+    <div class="clean-row ${t.done?'done':''}">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="chk-box ${t.done?'on':''}" onclick="toggleTop3(${i})">${ICONS.check}</button>
+        <span class="r-txt">${esc(t.text)}</span>
+      </div>
+      <span style="font-size:11px;color:var(--muted);">${esc(t.time)}</span>
+    </div>`).join('');
+  const d3 = state.top3.filter(x=>x.done).length;
+  document.getElementById('top3Count').textContent = `${d3} of ${state.top3.length} done`;
+  document.getElementById('top3Encouragement').textContent = d3 === 0 ? 'start with the tiniest one.' : d3 === state.top3.length ? 'all three done. breathe easy.' : `${d3} down. that counts.`;
+
+  // Coming up bills
+  document.getElementById('comingUpGrid').innerHTML = state.bills.slice(0,4).map((b, i) => `
+    <div style="padding:4px 0;">
+      <div style="font-weight:600;font-size:13px;">${esc(b.name)}</div>
+      <div style="font-size:11px;color:var(--muted);">${esc(b.due)}</div>
+      <div class="num" style="font-family:var(--serif);font-size:22px;margin-top:4px;">${c}${b.amt}</div>
+    </div>`).join('');
+
+  // THE MONTH SO FAR (Donut + 6 totals + Tap-to-move pills + 3 Pastel Tiles)
+  const funSpent = mb.spends.filter(s => (state.kinds.find(k=>k.name===s.cat)?.bucket)==='fun').reduce((a,b)=>a+b.amt, 0);
+  const livingSpent = m.totalLogged - funSpent;
+  const kept = Math.max(0, m.incomeTotal - m.totalLogged);
+  document.getElementById('monthKeptHdr').textContent = `${MONTH_NAMES[state.activeMonth]} · ${c}${kept.toLocaleString()} kept`;
+  document.getElementById('tileIn').textContent = `${c}${m.incomeTotal.toLocaleString()}`;
+  document.getElementById('tileOut').textContent = `${c}${m.totalLogged.toFixed(0)}`;
+  document.getElementById('tileKept').textContent = `${c}${kept.toLocaleString()}`;
+
+  const donutPct = Math.min(1, m.totalLogged / Math.max(1, m.incomeTotal));
+  const dash = 440;
+  document.getElementById('monthDonutSvg').innerHTML = `
+    <circle cx="90" cy="90" r="70" fill="none" stroke="var(--surface-hover)" stroke-width="18"/>
+    <circle cx="90" cy="90" r="70" fill="none" stroke="var(--accent)" stroke-width="18" stroke-dasharray="${dash}" stroke-dashoffset="${Math.round(dash*(1-donutPct))}" transform="rotate(-90 90 90)" stroke-linecap="round"/>
+    <text x="90" y="82" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700" letter-spacing="1">WENT OUT</text>
+    <text x="90" y="108" text-anchor="middle" fill="var(--ink)" font-family="Fraunces,Georgia,serif" font-size="24" font-weight="600">${c}${m.totalLogged.toFixed(0)}</text>`;
+
+  const bk = [
+    ['Bills & rent', `${c}${m.unpaidBills}`, '#C96049'], ['Living & food', `${c}${livingSpent.toFixed(0)}`, '#0E746D'],
+    ['Fun & friends', `${c}${funSpent.toFixed(0)}`, '#7A5EA8'], ['To debt', `${c}${state.debts.reduce((a,d)=>a+d.min,0)}`, '#C29136'],
+    ['To savings', `${c}${state.setAside}`, '#2D6A4F'], ['Left over', `${c}${kept.toLocaleString()}`, '#768087']
+  ];
+  document.getElementById('monthBreakdownGrid').innerHTML = bk.map(([l,v,col]) =>
+    `<div><div style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:${col};display:inline-block;"></span>${l}</div><div class="num" style="font-weight:700;font-size:13.5px;">${v}</div></div>`).join('');
+
+  document.getElementById('bucketFunPills').innerHTML = state.kinds.filter(k=>k.bucket==='fun').map(k =>
+    `<button class="cat-pill ${k.cls}" onclick="moveKindBucket('${esc(k.name)}')">● ${esc(k.name)}</button>`).join('');
+  document.getElementById('bucketLivingPills').innerHTML = state.kinds.filter(k=>k.bucket==='living').map(k =>
+    `<button class="cat-pill ${k.cls}" onclick="moveKindBucket('${esc(k.name)}')">● ${esc(k.name)}</button>`).join('');
+
+  // Daily Spend Strip SVG
+  const ds = mb.dailySpendSeries;
+  const maxD = Math.max(50, ...ds);
+  let svgD = '';
+  ds.forEach((v, i) => {
+    const x = 6 + i * 21;
+    const bh = Math.max(6, (v / maxD) * 90);
+    svgD += `<rect x="${x}" y="${102-bh}" width="16" height="${bh}" rx="4" fill="${v>0?'var(--accent)':'var(--surface-hover)'}" opacity="${v>0?0.82:1}"><title>${MONTH_NAMES[state.activeMonth]} ${i+1}: ${c}${v}</title></rect>`;
+    if ((i+1)%5===0 || i===0) svgD += `<text x="${x+8}" y="116" text-anchor="middle" fill="var(--muted)" font-size="9">${i+1}</text>`;
+  });
+  document.getElementById('dailySpendChart').innerHTML = svgD;
+
+  // What logged & Brain dump
+  document.getElementById('whatLoggedList').innerHTML = mb.spends.length === 0
+    ? `<div class="italic-sub">nothing logged in ${MONTH_NAMES[state.activeMonth]} yet. anything you add lands here, editable.</div>`
+    : mb.spends.map((s,i)=>`<div class="clean-row"><span><strong>${esc(s.cat)}</strong> <span style="font-size:11.5px;color:var(--muted);">${esc(s.time)}${s.owed?' · owed back':''}</span></span><div style="display:flex;gap:8px;align-items:center;"><strong class="num">${c}${Number(s.amt).toFixed(2)}</strong><button class="btn sm subtle" onclick="delSpend(${i})">×</button></div></div>`).join('');
+  document.getElementById('dumpListToday').innerHTML = state.dumps.map((d,i)=>`<div class="clean-row"><span>${esc(d)}</span><button class="btn sm subtle" onclick="delDump(${i})">×</button></div>`).join('');
+
+  // Impulse Pause & Money Back
+  document.getElementById('impulsePauseList').innerHTML = (state.impulses||[]).map((im,i)=>`
+    <div class="clean-row"><span><strong>${esc(im.name)}</strong> <span style="font-size:11px;color:var(--muted);">${c}${im.amt} · ${im.hrs}h left</span></span>
+    <button class="btn sm subtle" onclick="skipImpulse(${i})">Skipped ✓</button></div>`).join('');
+  const wonTotal = (state.moneyBack||[]).filter(x=>x.won).reduce((a,b)=>a+Number(b.amt),0);
+  document.getElementById('wonBackBadge').textContent = `${c}${wonTotal.toFixed(2)} won back`;
+  document.getElementById('moneyBackList').innerHTML = (state.moneyBack||[]).map((x,i)=>`
+    <div class="clean-row ${x.won?'done':''}"><span><strong>${esc(x.name)}</strong> <span style="font-size:11.5px;color:var(--muted);">${c}${Number(x.amt).toFixed(2)}</span></span>
+    <button class="btn sm ${x.won?'subtle':''}" onclick="toggleMoneyBack(${i})">${x.won?'Won back ✓':'Mark won'}</button></div>`).join('');
+  document.getElementById('a11yBigBtn').classList.toggle('on', !!state.bigText);
+  document.getElementById('a11yMotBtn').classList.toggle('on', !!state.lessMotion);
+
+  // PLANNER & HABITS
+  document.getElementById('sprintGoalsList').innerHTML = state.sprintGoals.map(g=>`
+    <div class="clean-row" style="flex-direction:column;align-items:stretch;gap:5px;">
+      <div style="display:flex;justify-content:space-between;"><strong>${esc(g.title)}</strong><span class="num">${g.progress}%</span></div>
+      <div style="font-size:11.5px;color:var(--muted);">${esc(g.tactic)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${g.progress}%;"></div></div>
+    </div>`).join('');
+  const days = ['M','T','W','T','F','S','S'];
+  let hTbl = `<thead><tr><th>Habit</th>${days.map(d=>`<th>${d}</th>`).join('')}<th>Score</th></tr></thead><tbody>`;
+  state.habits.forEach((h,hi)=>{
+    hTbl += `<tr><td>${esc(h.name)}</td>${h.days.map((v,di)=>`<td><button class="h-dot ${v?'on':''}" onclick="toggleHabit(${hi},${di})">${ICONS.check}</button></td>`).join('')}<td class="num"><strong>${h.days.reduce((a,b)=>a+b,0)}/7</strong></td></tr>`;
+  });
+  document.getElementById('habitTable').innerHTML = hTbl + '</tbody>';
+  let cHtml = '';
+  for(let d=1;d<=30;d++){ const ev=state.calEvents[d]; cHtml += `<div class="cal-cell ${d===11?'today':''}" onclick="addCalEv(${d})"><strong>${d}</strong>${ev?`<div class="cal-tag ${ev[1]==='bill'?'bill':''}">${esc(ev[0])}</div>`:''}</div>`; }
+  document.getElementById('calendarGrid').innerHTML = cHtml;
+
+  // BILLS & PAYCHECKS
+  document.getElementById('billsFullList').innerHTML = state.bills.map((b,i)=>`
+    <div class="clean-row ${b.paid?'done':''}"><div><strong>${esc(b.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(b.due)}</div></div>
+    <div style="display:flex;gap:10px;align-items:center;"><strong class="num">${c}${b.amt}</strong><button class="btn sm ${b.paid?'subtle':''}" onclick="toggleBill(${i})">${b.paid?'Paid':'Mark Paid'}</button></div></div>`).join('');
+  document.getElementById('paychecksList').innerHTML = state.paychecks.map((p,i)=>`
+    <div class="clean-row"><div><strong>${esc(p.name)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(p.schedule)}</div></div>
+    <div style="display:flex;gap:10px;align-items:center;"><strong class="num" style="font-family:var(--serif);font-size:20px;">${c}${p.amt.toLocaleString()}.00</strong><button class="btn sm subtle" onclick="delPaycheck(${i})">Remove</button></div></div>`).join('');
+
+  // ENVELOPES
+  const totalCaps = state.envelopes.reduce((a,e)=>a+Number(e.cap), 0);
+  const envSpentAll = state.envelopes.reduce((a,e)=>a+mb.spends.filter(s=>s.cat===e.kind).reduce((x,y)=>x+y.amt,0), 0);
+  const envLeftAll = Math.max(0, totalCaps - envSpentAll);
+  document.getElementById('envTotalLeft').textContent = `${c}${envLeftAll.toFixed(2)}`;
+  document.getElementById('envSpentTile').textContent = `${c}${envSpentAll.toFixed(0)}`;
+  document.getElementById('envCapsTile').textContent = `${c}${totalCaps}`;
+  document.getElementById('envPerDayTile').textContent = `${c}${Math.round(envLeftAll / Math.max(1,state.paydayDays))}`;
+  document.getElementById('envelopesFullList').innerHTML = state.envelopes.map((e,i)=>{
+    const sp = mb.spends.filter(s=>s.cat===e.kind).reduce((x,y)=>x+y.amt,0);
+    const lf = Math.max(0, e.cap - sp);
+    const pct = Math.min(100, Math.round((sp/Math.max(1,e.cap))*100));
+    return `<div style="padding:14px 0;border-bottom:1px solid var(--hairline);">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <div><strong>${esc(e.name)}</strong> <span class="cat-pill c" style="padding:2px 8px;font-size:10.5px;">● ${esc(e.kind)}</span><div style="font-family:var(--serif);font-size:24px;margin-top:3px;">${c}${lf.toFixed(2)} <span style="font-family:var(--sans);font-size:12px;color:var(--muted);">left of ${c}${e.cap}</span></div></div>
+        <span class="num" style="font-size:13px;color:var(--muted);">${c}${sp.toFixed(2)} spent</span>
+      </div>
+      <div class="bar-track" style="margin:8px 0 10px;"><div class="bar-fill" style="width:${pct}%;"></div></div>
+      <div style="display:flex;gap:6px;"><button class="btn sm subtle" onclick="editEnv(${i})">Edit</button><button class="btn sm subtle" onclick="delEnv(${i})">Remove</button></div>
+    </div>`;
+  }).join('');
+
+  // GOALS & DEBT
+  document.getElementById('goalsFullList').innerHTML = state.goals.map(g=>{
+    const pct = Math.min(100, Math.round((g.saved/Math.max(1,g.target))*100));
+    return `<div class="clean-row" style="flex-direction:column;align-items:stretch;gap:6px;">
+      <div style="display:flex;justify-content:space-between;"><strong>${esc(g.name)}</strong><span class="num">${c}${g.saved.toLocaleString()} / ${c}${g.target.toLocaleString()} (${pct}%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${g.col};"></div></div>
+    </div>`;
+  }).join('');
+  renderDebtSim(document.getElementById('extraPaySlider').value);
+
+  // MILESTONES (Auto-calculated!)
+  const totalSaved = state.goals.reduce((a,g)=>a+g.saved, 0);
+  const allBillsPaid = state.bills.every(b=>b.paid);
+  const msItems = [
+    { title:'$1,000 set aside', sub:`${c}${totalSaved.toLocaleString()} across ${state.goals.length} goals`, status: totalSaved>=1000?'reached':'notyet' },
+    { title:'First spend written down', sub:'one tap in the logger', status: mb.spends.length>0?'reached':'notyet' },
+    { title:'A month with every bill paid', sub:'every bill ticked off in one month', status: allBillsPaid?'reached':'notcounted' },
+    { title:'A month that ended in the black', sub:'more in than out, every bill ticked', status: kept>0 && allBillsPaid?'reached':'notcounted' },
+    { title:'A month where a fifth stayed', sub:'$2.00 kept of every $10', status: kept>=m.incomeTotal*0.2 && mb.spends.length>0?'reached':'notyet' },
+    { title:'Seven days written down', sub:'they never have to be in a row', status: mb.spends.length>=7?'reached':'notyet' },
+    { title:'A savings goal reached in full', sub:'100% funded target', status: state.goals.some(g=>g.saved>=g.target)?'reached':'notyet' },
+    { title:'12-Week Sprint above 85%', sub:'consistent weekly lead tactics', status: 'notcounted' }
+  ];
+  const rCount = msItems.filter(x=>x.status==='reached').length;
+  document.getElementById('msHeadline').innerHTML = `${rCount} <span style="font-size:16px;color:var(--muted);">of ${msItems.length}</span>`;
+  document.getElementById('msSegBar').innerHTML = msItems.map(x=>`<div class="ms-seg ${x.status}"></div>`).join('');
+  ['All','Reached','NotYet'].forEach(k => document.getElementById('ms'+k).classList.toggle('on', state.msFilter===k.toLowerCase()));
+  document.getElementById('milestonesFullList').innerHTML = msItems
+    .filter(x => state.msFilter==='all' || (state.msFilter==='reached' && x.status==='reached') || (state.msFilter==='notyet' && x.status!=='reached'))
+    .map(x => `<div class="clean-row">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="chk-box ${x.status==='reached'?'on':''}" style="border-radius:50%;">${x.status==='reached'?ICONS.check:''}</span>
+        <div><strong>${esc(x.title)}</strong><div style="font-size:11.5px;color:var(--muted);">${esc(x.sub)}</div></div>
+      </div>
+      <span class="cat-pill ${x.status==='reached'?'b':'c'}" style="font-size:11px;padding:3px 10px;">${x.status==='reached'?'reached':x.status==='notyet'?'not yet':'not counted yet'}</span>
+    </div>`).join('');
+
+  // SETTINGS
+  document.getElementById('setName').value = state.userName;
+  document.getElementById('setTitle').value = state.plannerTitle;
+  document.getElementById('setChecking').value = state.checking;
+  document.getElementById('setAside').value = state.setAside;
+  document.getElementById('wordingGroup').innerHTML = ['Safe to spend','Remaining to spend','Left to spend'].map(w =>
+    `<button class="seg-pill ${state.safeWording===w?'on':''}" onclick="updateSetting('safeWording','${w}')">${w}</button>`).join('');
+  document.getElementById('modeSimple').classList.toggle('on', state.viewMode==='simple');
+  document.getElementById('modeFull').classList.toggle('on', state.viewMode==='full');
+  document.getElementById('splitOff').classList.toggle('on', !state.extraLogWays);
+  document.getElementById('splitOn').classList.toggle('on', state.extraLogWays);
+
+  const ledgerHtml = `
+    <div class="clean-row"><span>Safe until payday</span><strong class="num">${c}${m.safeUntilPayday.toFixed(2)}</strong></div>
+    <div class="clean-row"><span>Per day until payday</span><strong class="num">about ${c}${Math.round(m.safeToday)}/day</strong></div>
+    <div class="clean-row"><span>In checking</span><strong class="num">${c}${state.checking.toFixed(2)}</strong></div>
+    <div class="clean-row"><span>Bills not marked paid</span><strong class="num">- ${c}${m.unpaidBills.toFixed(2)}</strong></div>
+    <div class="clean-row"><span>Covered by pay landing before then</span><strong class="num">+ ${c}${m.coveredByPay.toFixed(2)}</strong></div>
+    <div class="clean-row"><span>Set aside and already spent</span><strong class="num">- ${c}${(state.setAside + m.totalLogged).toFixed(2)}</strong></div>`;
+  document.getElementById('payPeriodLedger').innerHTML = ledgerHtml;
+  document.getElementById('mathModalBody').innerHTML = ledgerHtml;
+  document.getElementById('ledgerDays').textContent = `${state.paydayDays} days`;
+
+  document.getElementById('kindsCountLbl').textContent = `${state.kinds.length} kinds`;
+  document.getElementById('kindsManagerList').innerHTML = state.kinds.map((k,i)=>`
+    <div class="clean-row"><span>${esc(k.name)}</span><button class="btn sm subtle" onclick="delKind(${i})">Remove</button></div>`).join('');
+}
+
+function renderDebtSim(extra) {
+  const ex = Number(extra||150), c = state.currency;
+  document.getElementById('extraPayLbl').textContent = `+${c}${ex}/mo`;
+  const tot = state.debts.reduce((a,d)=>a+d.bal,0), min = state.debts.reduce((a,d)=>a+d.min,0);
+  const baseM = Math.ceil(tot/Math.max(1,min)), boostM = Math.ceil(tot/Math.max(1,min+ex));
+  document.getElementById('debtSimOut').innerHTML =
+    `<div class="clean-row"><span>Total Debt</span><strong class="num">${c}${tot.toLocaleString()}</strong></div>` +
+    `<div class="clean-row"><span>Debt-Free Pace</span><strong style="color:var(--accent);">${boostM} months (${Math.max(0,baseM-boostM)} mo faster!)</strong></div>` +
+    state.debts.map(d=>`<div class="clean-row"><span>${esc(d.name)} (${d.apr}%)</span><strong class="num">${c}${d.bal}</strong></div>`).join('');
+}
+
+function bumpQl(n) { state.qlAmount = Number(state.qlAmount||0) + n; document.getElementById('qlExact').value = state.qlAmount.toFixed(2); renderAll(); }
+function syncQlDisplay() { state.qlAmount = parseFloat(document.getElementById('qlExact').value)||0; document.getElementById('qlDisplay').textContent = `${state.currency}${state.qlAmount.toFixed(2)}`; }
+function toggleOwedFlag(btn) { state.qlOwed = !state.qlOwed; btn.classList.toggle('on', state.qlOwed); }
+function demoCheckSpendLimit() {
+  if (!IS_DEMO) return true;
+  state.demoSpendsUsed = Number(state.demoSpendsUsed || 0);
+  if (state.demoSpendsUsed >= DEMO_MAX_SPENDS) {
+    openModal('demoLimitModal');
+    return false;
+  }
+  state.demoSpendsUsed++;
+  updateDemoCounter();
+  return true;
+}
+function updateDemoCounter() {
+  const el = document.getElementById('demoLeftTxt');
+  if (!el) return;
+  const left = Math.max(0, DEMO_MAX_SPENDS - Number(state.demoSpendsUsed || 0));
+  el.textContent = `Free Demo · ${left} spends left to try`;
+}
+
+function commitQuickLog() {
+  if (state.qlAmount <= 0) { showToast('Tap +$5 or enter an amount first'); return; }
+  if (!demoCheckSpendLimit()) return;
+  const mb = getMonthBucket();
+  mb.spends.unshift({ cat: state.qlCat, amt: state.qlAmount, time: `${state.activeMonth} · Just now`, owed: state.qlOwed });
+  mb.dailySpendSeries[29] += state.qlAmount;
+  state.qlAmount = 0; state.qlOwed = false; document.getElementById('qlExact').value = '';
+  saveState(`Spend logged in ${state.activeMonth} ✓`);
+}
+function quickSpend(cat, amt) {
+  if (!demoCheckSpendLimit()) return;
+  const mb = getMonthBucket(); mb.spends.unshift({cat, amt, time:`${state.activeMonth} · Just now`, owed:false}); mb.dailySpendSeries[29]+=amt; saveState(`Logged ${state.currency}${amt} ${cat}`);
+}
+function delSpend(i) { getMonthBucket().spends.splice(i,1); saveState('Removed'); }
+function moveKindBucket(name) { const k = state.kinds.find(x=>x.name===name); if(k){ k.bucket = k.bucket==='fun'?'living':'fun'; saveState(`Moved ${name}`); } }
+function addKind() { const el=document.getElementById('newKindInput'); if(el.value.trim()){ state.kinds.push({name:el.value.trim(),bucket:'living',cls:'b'}); el.value=''; saveState('Kind added'); } }
+function delKind(i) { state.kinds.splice(i,1); saveState('Removed'); }
+function toggleTop3(i) { state.top3[i].done = !state.top3[i].done; saveState(); }
+function addTop3Inline() {
+  const el = document.getElementById('newTop3In');
+  if (!el.value.trim()) { showToast('Type a priority first'); el.focus(); return; }
+  state.top3.push({text:el.value.trim(),time:'2 min',done:false});
+  el.value=''; saveState('Added priority ✓');
+}
+function quickCheckBalance() {
+  const inp = document.getElementById('balModalIn');
+  inp.value = state.checking;
+  openModal('balanceModal');
+  setTimeout(()=>inp.focus(), 50);
+}
+function saveBalanceModal() {
+  const v = parseFloat(document.getElementById('balModalIn').value);
+  if (isNaN(v) || v < 0) { showToast('Enter a valid amount'); return; }
+  state.checking = v; closeModal('balanceModal'); saveState('Checking balance updated ✓');
+}
+function addBillInline() {
+  const n = document.getElementById('billNameIn').value.trim();
+  const d = document.getElementById('billDueIn').value.trim() || 'Monthly';
+  const a = parseFloat(document.getElementById('billAmtIn').value);
+  if (!n || isNaN(a) || a <= 0) { showToast('Enter bill name & amount'); return; }
+  state.bills.push({name:n, due:d, amt:a, paid:false});
+  document.getElementById('billNameIn').value=''; document.getElementById('billDueIn').value=''; document.getElementById('billAmtIn').value='';
+  saveState('Bill added ✓');
+}
+function addPaycheckInline() {
+  const n = document.getElementById('payNameIn').value.trim();
+  const s = document.getElementById('paySchedIn').value.trim() || 'recurring';
+  const a = parseFloat(document.getElementById('payAmtIn').value);
+  if (!n || isNaN(a) || a <= 0) { showToast('Enter paycheck name & amount'); return; }
+  state.paychecks.push({name:n, schedule:s, amt:a});
+  document.getElementById('payNameIn').value=''; document.getElementById('paySchedIn').value=''; document.getElementById('payAmtIn').value='';
+  saveState('Paycheck added ✓');
+}
+function addEnvelopeInline() {
+  const n = document.getElementById('envNameIn').value.trim();
+  const c = parseFloat(document.getElementById('envCapIn').value);
+  if (!n || isNaN(c) || c <= 0) { showToast('Enter envelope name & monthly cap'); return; }
+  state.envelopes.push({name:n, kind:n, cap:c});
+  if (!state.kinds.some(k=>k.name.toLowerCase()===n.toLowerCase())) state.kinds.push({name:n,bucket:'living',cls:'b'});
+  document.getElementById('envNameIn').value=''; document.getElementById('envCapIn').value='';
+  saveState('Envelope added ✓');
+}
+function addGoalInline() {
+  const n = document.getElementById('goalNameIn').value.trim();
+  const t = parseFloat(document.getElementById('goalTargetIn').value);
+  if (!n || isNaN(t) || t <= 0) { showToast('Enter goal name & target amount'); return; }
+  state.goals.push({name:n, saved:0, target:t, monthly:50, col:'#0E746D'});
+  document.getElementById('goalNameIn').value=''; document.getElementById('goalTargetIn').value='';
+  saveState('Savings goal added ✓');
+}
+function addSprintGoalInline() {
+  const el = document.getElementById('newSprintIn');
+  if (!el.value.trim()) { showToast('Type a 12-week goal'); return; }
+  state.sprintGoals.push({title:el.value.trim(), tactic:'Weekly lead action', progress:15});
+  el.value=''; saveState('12-Week goal added ✓');
+}
+function addHabitInline() {
+  const el = document.getElementById('newHabitIn');
+  if (!el.value.trim()) { showToast('Type a habit name'); return; }
+  state.habits.push({name:el.value.trim(), days:[0,0,0,0,0,0,0]});
+  el.value=''; saveState('Habit added ✓');
+}
+let activeCalDay = 1;
+function addCalEv(d) {
+  activeCalDay = d;
+  document.getElementById('calModalTitle').textContent = `Add Note for ${MONTH_NAMES[state.activeMonth]} ${d}`;
+  document.getElementById('calModalIn').value = (state.calEvents[d] && state.calEvents[d][0]) || '';
+  openModal('calModal');
+  setTimeout(()=>document.getElementById('calModalIn').focus(), 50);
+}
+function saveCalModal() {
+  const v = document.getElementById('calModalIn').value.trim();
+  if (v) state.calEvents[activeCalDay] = [v, 'task'];
+  else delete state.calEvents[activeCalDay];
+  closeModal('calModal'); saveState('Calendar updated ✓');
+}
+function editEnv(i) {
+  state.envelopes[i].cap = Number(state.envelopes[i].cap) + 50;
+  saveState(`${state.envelopes[i].name} cap increased +${state.currency}50`);
+}
+function addImpulseItem() {
+  const n=document.getElementById('impNameIn').value.trim(), a=parseFloat(document.getElementById('impAmtIn').value);
+  if(!n || isNaN(a) || a<=0){ showToast('Enter item name and price'); return; }
+  state.impulses.unshift({name:n,amt:a,hrs:48}); document.getElementById('impNameIn').value=''; document.getElementById('impAmtIn').value=''; previewImpulse(); saveState('Sleeping on it for 48h ✓');
+}
+function addMoneyBack() {
+  const n=document.getElementById('mbNameIn').value.trim(), a=parseFloat(document.getElementById('mbAmtIn').value);
+  if(!n || isNaN(a) || a<=0){ showToast('Enter trial/return name and amount'); return; }
+  state.moneyBack.unshift({name:n,amt:a,won:false}); document.getElementById('mbNameIn').value=''; document.getElementById('mbAmtIn').value=''; saveState('Added to Trial Watch ✓');
+}
+function previewImpulse() {
+  const amt = parseFloat(document.getElementById('impAmtIn').value)||0;
+  const box = document.getElementById('impImpactBox');
+  if (amt <= 0) { box.textContent = 'Type a price to see how many hours of work it costs before buying.'; return; }
+  const m = computeMath();
+  const hrs = (amt / 22).toFixed(1);
+  const newDaily = Math.max(0, m.safeToday - amt/Math.max(1,state.paydayDays)).toFixed(2);
+  box.innerHTML = `<strong>${hrs} hours of work</strong> · If bought today, safe pace shifts <strong>${state.currency}${m.safeToday.toFixed(2)} → ${state.currency}${newDaily}/day</strong>. Bills stay covered.`;
+}
+function skipImpulse(i) { state.impulses.splice(i,1); saveState('Impulse skipped — money kept!'); }
+function toggleMoneyBack(i) { state.moneyBack[i].won = !state.moneyBack[i].won; saveState(state.moneyBack[i].won?'Money won back!':''); }
+function toggleA11y(k) { state[k] = !state[k]; saveState(); }
+function toggleBill(i) { state.bills[i].paid = !state.bills[i].paid; saveState('Bill updated'); }
+function delPaycheck(i) { state.paychecks.splice(i,1); saveState('Removed'); }
+function delEnv(i) { state.envelopes.splice(i,1); saveState('Envelope removed'); }
+function setMsFilter(f) { state.msFilter = f; renderAll(); }
+function toggleHabit(hi,di) { state.habits[hi].days[di] = state.habits[hi].days[di]?0:1; saveState(); }
+function addQuickDump() { const el=document.getElementById('quickDumpInput'); if(!el.value.trim()){ showToast('Type a note first'); return; } state.dumps.unshift(el.value.trim()); el.value=''; saveState('Captured ✓'); }
+function delDump(i) { state.dumps.splice(i,1); saveState(); }
+function nextFocusTask() { const nxt=state.top3.find(x=>!x.done); if(nxt){ nxt.done=true; state.focusTask='Nice work — pick your next calm step.'; saveState('Done — moving on!'); } }
+function toggleHelpMode() { document.body.classList.toggle('help-off'); document.getElementById('helpToggleBtn').classList.toggle('active'); }
+function dismissHelpStrip() { document.getElementById('helpStrip').classList.add('hidden'); }
+function toggleFocusMode() { document.body.classList.toggle('focus-mode'); document.getElementById('focusToggleBtn').classList.toggle('on'); }
+function openMathModal() { openModal('mathModal'); }
+function openWizard() { openModal('wizardModal'); }
+function openCmd() { openModal('cmdModal'); document.getElementById('cmdText').focus(); }
+function applyWizard() {
+  state.userName = document.getElementById('wizName').value.trim()||'Alex';
+  state.checking = parseFloat(document.getElementById('wizChecking').value)||2500;
+  state.paydayDays = parseInt(document.getElementById('wizDays').value)||6;
+  state.setAside = parseFloat(document.getElementById('wizAside').value)||0;
+  closeModal('wizardModal'); saveState('Personalized with your numbers!');
+}
+function cmdSave(mode) {
+  const v = document.getElementById('cmdText').value.trim(); if(!v) return;
+  if (mode==='top3') state.top3.push({text:v,time:'2 min',done:false});
+  if (mode==='dump') state.dumps.unshift(v);
+  if (mode==='focus') state.focusTask = v;
+  document.getElementById('cmdText').value=''; closeModal('cmdModal'); saveState('Added');
+}
+function toggleTimer() {
+  const b=document.getElementById('timerBtn');
+  if(timerInt){ clearInterval(timerInt); timerInt=null; b.textContent='Start'; return; }
+  b.textContent='Pause';
+  timerInt=setInterval(()=>{ if(timerSec>0){ timerSec--; document.getElementById('timerDisplay').textContent=`${String(Math.floor(timerSec/60)).padStart(2,'0')}:${String(timerSec%60).padStart(2,'0')}`; } else { clearInterval(timerInt); timerInt=null; b.textContent='Done'; } },1000);
+}
+function exportCSV() {
+  if (IS_DEMO) { openModal('demoLimitModal'); return; }
+  const rows = [['Type','Category/Name','Details','Amount/Status']];
+  getMonthBucket().spends.forEach(s => rows.push(['Spend', s.cat, s.time, s.amt]));
+  state.bills.forEach(b => rows.push(['Bill', b.name, b.due, b.amt]));
+  state.top3.forEach(t => rows.push(['Priority', t.text, t.time, t.done?'Done':'Open']));
+  const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
+  dl(csv, 'Zeloura_Life_Money_Export.csv', 'text/csv');
+}
+function exportJSON() { if (IS_DEMO) { openModal('demoLimitModal'); return; } dl(JSON.stringify(state,null,2), 'Zeloura_Backup.json', 'application/json'); }
+function importJSON(ev) { if (IS_DEMO) { openModal('demoLimitModal'); return; } const f=ev.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{ try{ state=JSON.parse(r.result); saveState('Backup restored'); }catch(e){ alert('Invalid JSON'); } }; r.readAsText(f); }
+function dl(c,fn,m){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([c],{type:m})); a.download=fn; a.click(); }
+function resetToSample() { state = JSON.parse(JSON.stringify(DEFAULT_STATE)); saveState('Example data restored'); }
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+  if (e.key === 'Escape') ['mathModal','wizardModal','cmdModal','balanceModal','calModal','demoLimitModal'].forEach(id => { const el=document.getElementById(id); if(el) el.classList.remove('open'); });
+});
+
+(function applyUrlParams(){
+  try {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get('tab')) state.activeTab = p.get('tab');
+    if (p.get('theme')) state.theme = p.get('theme');
+    if (p.get('clean') === '1') {
+      const ex = document.querySelector('.example-banner'); if (ex) ex.classList.add('hidden');
+      const hs = document.getElementById('helpStrip'); if (hs) hs.classList.add('hidden');
+    }
+  } catch(e) {}
+})();
+
+renderAll();
+updateDemoCounter();
+</script>
+</body>
+</html>
